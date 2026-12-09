@@ -21,5 +21,15 @@ resource "azurerm_mssql_server_extended_auditing_policy" "mssql_server_extended_
   storage_account_access_key              = each.value.storage_account_access_key != null ? each.value.storage_account_access_key : try(data.azurerm_key_vault_secret.storage_account_access_key[each.key].value, null)
   storage_account_access_key_is_secondary = each.value.storage_account_access_key_is_secondary
   storage_account_subscription_id         = each.value.storage_account_subscription_id != null ? each.value.storage_account_subscription_id : try(data.azurerm_key_vault_secret.storage_account_subscription_id[each.key].value, null)
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
