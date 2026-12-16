@@ -49,6 +49,22 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.mssql_server_extended_auditing_policies : (
+        (v.storage_account_access_key_key_vault_id == null) == (v.storage_account_access_key_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both storage_account_access_key_key_vault_id and storage_account_access_key_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_server_extended_auditing_policies : (
+        (v.storage_account_subscription_id_key_vault_id == null) == (v.storage_account_subscription_id_key_vault_secret_name == null)
+      )
+    ])
+    error_message = "must set both storage_account_subscription_id_key_vault_id and storage_account_subscription_id_key_vault_secret_name, or neither"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.mssql_server_extended_auditing_policies : (
         v.storage_account_access_key == null || (length(v.storage_account_access_key) > 0)
       )
     ])
